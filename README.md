@@ -67,4 +67,3 @@ A toll booth model for my Digital Machines course: ESP32, an HC-SR04 distance se
 
 <br clear="left">
 
-<sub>Pixel art drawn in code with [pixelfx](https://github.com/patch-gg/pixelfx) (MIT).</sub>
