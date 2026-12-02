@@ -17,10 +17,10 @@ I write mostly JavaScript and Node.js, Python when a script will do, and C++ for
 
 ## Things I've built
 
-<img src="assets/catalog.gif" width="112" align="left" alt="A hand taps a sofa in a PDF catalog and a chat bubble pops out with the product.">
+<img src="assets/colmena.gif" width="112" align="left" alt="A honeycomb of terminal cells; one lights up honey, a bee flies in and the cell turns into a green check.">
 
-**[whatsapp-catalog-generator](https://github.com/kilianvega-dev/whatsapp-catalog-generator)**<br>
-Turns a config file into a print-ready PDF catalog where each product photo opens a WhatsApp chat with the product already in the message. I've delivered catalogs made with it to real furniture stores. Puppeteer renders the PDF, then a check goes through every link, image and page of the final file. Node.js, Puppeteer, sharp.
+**[colmena](https://github.com/kilianvega-dev/colmena)** ([npm](https://www.npmjs.com/package/claude-colmena))<br>
+A local dashboard for running several Claude Code sessions side by side. It reads each session's state from Claude Code's hooks and shows which one is working, which one is waiting for you and which one is done, with alerts and an infinite canvas to lay the panels out. `npx claude-colmena` runs it. Node.js, node-pty, React, xterm.js.
 
 <br clear="left">
 
