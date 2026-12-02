@@ -6,7 +6,7 @@ export const meta = {
   desc: "A hand taps a product on a PDF catalog page, it rings and sparkles, and a green chat bubble springs out, types, shows the product line and settles away.",
   tags: ["kilian", "catalog", "pdf", "chat", "tap", "loop"],
   size: [112, 104],
-  origin: [56, 96],
+  origin: [50, 96], // 6 px left of centre: the page + bubble group then sits centred in the tile
   duration: 4,
   loop: true,
   fps: 30,
