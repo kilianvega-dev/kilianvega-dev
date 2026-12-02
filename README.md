@@ -45,6 +45,13 @@ Makes Claude Code hand searches, bulk reading and well-specified coding to cheap
 
 <br clear="left">
 
+<img src="assets/catalog.gif" width="112" align="left" alt="A hand taps a sofa in a PDF catalog and a chat bubble pops out with the product.">
+
+**[whatsapp-catalog-generator](https://github.com/kilianvega-dev/whatsapp-catalog-generator)** ([sample PDF](https://github.com/kilianvega-dev/whatsapp-catalog-generator/releases/latest/download/muebles-demo-catalog.pdf))<br>
+Makes print-ready PDF catalogs where each product photo opens a WhatsApp chat with the product already in the message. You fill a small web page with the products and photos, pick one of nine designs, and get the PDF; a check then goes through every link, image and page of the final file. I've delivered catalogs made with it to real furniture stores. Node.js, Puppeteer, sharp.
+
+<br clear="left">
+
 <img src="assets/plinko.gif" width="112" align="left" alt="A ball bounces down a binary tree of pegs, lighting its path, into a slot.">
 
 **[plinko-binary-tree](https://github.com/kilianvega-dev/plinko-binary-tree)**<br>
