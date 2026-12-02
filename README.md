@@ -41,14 +41,14 @@ Python library for Colombian holidays (Ley Emiliani included), business-day math
 <img src="assets/delegar.gif" width="112" align="left" alt="A big orb hands tasks to two smaller orbs, which send green checks back.">
 
 **[claude-delegar](https://github.com/kilianvega-dev/claude-delegar)**<br>
-Makes Claude Code hand searches, bulk reading and well-specified coding to cheaper Haiku and Sonnet subagents on its own, so Opus only does design and review. Reading with Haiku costs about 40× less than with Opus. One command installs it on Windows, Mac or Linux.
+Makes Claude Code hand searches, bulk reading and well-specified coding to cheaper Haiku and Sonnet subagents, so Opus only designs and reviews. One command installs it on Windows, Mac or Linux.
 
 <br clear="left">
 
 <img src="assets/catalog.gif" width="112" align="left" alt="A hand taps a sofa in a PDF catalog and a chat bubble pops out with the product.">
 
 **[whatsapp-catalog-generator](https://github.com/kilianvega-dev/whatsapp-catalog-generator)** ([sample PDF](https://github.com/kilianvega-dev/whatsapp-catalog-generator/releases/latest/download/muebles-demo-catalog.pdf))<br>
-Makes print-ready PDF catalogs where each product photo opens a WhatsApp chat about that product. You fill in a web page and pick one of nine designs, and every link in the final PDF gets checked. Used for real furniture stores. Node.js, Puppeteer.
+Print-ready PDF catalogs where each product photo opens a WhatsApp chat about that product. Fill in a web page, pick one of nine designs, and every link gets checked. Node.js, Puppeteer.
 
 <br clear="left">
 
