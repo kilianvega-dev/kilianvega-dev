@@ -96,22 +96,32 @@ export function draw(p, t, o) {
 
   // the gavel: raised up right, swings down onto a sound block, small bounce
   const up = 1.05, a = gavel(t, up);
-  const PX = 52, PY = -50, L = 22, ang = Math.PI + a; // pivot at the handle end, head points left
-  const hx = PX + Math.cos(ang) * L, hy = PY + Math.sin(ang) * L;
-  p.rect(22, -49, 14, 3, WD[1]);
-  p.rect(22, -49, 14, 1, WD[3]);
-  p.beam(PX, PY, hx, hy, 2.2, WD[2]);
-  const nx = -Math.sin(ang), ny = Math.cos(ang);
-  p.beam(hx - nx * 5, hy - ny * 5, hx + nx * 5, hy + ny * 5, 6, INK);
-  p.beam(hx - nx * 4.2, hy - ny * 4.2, hx + nx * 4.2, hy + ny * 4.2, 4.4, WD[3]);
-  p.beam(hx - nx * 4.2 - 0.6, hy - ny * 4.2, hx + nx * 4.2 - 0.6, hy + ny * 4.2, 1, WD[4]);
-  const hit = bump(t, STRIKE, STRIKE + 0.3);
+  // pivot height is chosen so that, level, the head's lower face rests exactly on the block's top (y = BT)
+  const BT = -47, HL = 4, PX = 52, PY = BT - HL - 1, L = 22, ang = Math.PI + a;
+  const hx = PX + Math.cos(ang) * L, hy = PY + Math.sin(ang) * L, nx = -Math.sin(ang), ny = Math.cos(ang);
+  const hit = bump(t, STRIKE, STRIKE + 0.3), sink = t > STRIKE && t < STRIKE + 0.12 ? 1 : 0;
+  // handle, then the head: an outlined barrel with darker rings at both faces and a collar where the handle enters
+  p.beam(PX, PY, hx, hy, 3.2, INK);
+  p.beam(PX, PY, hx, hy, 1.8, WD[2]);
+  p.beam(hx - nx * (HL + 1), hy - ny * (HL + 1), hx + nx * (HL + 1), hy + ny * (HL + 1), 6.4, INK);
+  p.beam(hx - nx * HL, hy - ny * HL, hx + nx * HL, hy + ny * HL, 4.6, WD[3]);
+  for (const e of [-HL + 0.5, HL - 0.5]) p.beam(hx + nx * e - ny * 2.3, hy + ny * e + nx * 2.3, hx + nx * e + ny * 2.3, hy + ny * e - nx * 2.3, 1, WD[1]);
+  p.beam(hx - nx * 1, hy - ny * 1, hx + nx * 1, hy + ny * 1, 5, WD[2]);
+  p.beam(hx - nx * (HL - 1) - ny * 1.2, hy - ny * (HL - 1) + nx * 1.2, hx + nx * (HL - 1) - ny * 1.2, hy + ny * (HL - 1) + nx * 1.2, 1, WD[4]);
+  // the sound block, drawn after the head so the contact line is crisp; it dips a pixel on impact
+  const by = BT + sink;
+  p.rect(21, by - 1, 18, 5 - sink, INK);
+  p.rect(22, by, 16, 3 - sink, WD[1]);
+  p.rect(22, by, 16, 1, WD[3]);
+  p.rect(24, by + 3 - sink, 12, 1, WD[0]);
   if (hit > 0) {
-    p.glow(29, -50, 14 * hit, WD[4], 0.6 * hit);
-    for (let k = 0; k < 6; k++) {
-      const r = 6 + 10 * (1 - hit), an = Math.PI + (k / 5) * Math.PI;
-      p.px(Math.round(29 + Math.cos(an) * r), Math.round(-50 + Math.sin(an) * r * 0.6), WHITE);
-    }
+    // dust puffs out sideways along the block's top, never through it
+    p.glow(hx, BT, 12 * hit, WD[4], 0.5 * hit);
+    for (const side of [-1, 1])
+      for (let k = 0; k < 3; k++) {
+        const r = 6 + k * 2.5 + 8 * (1 - hit);
+        p.px(Math.round(hx + side * r), Math.round(BT - 1 - k * (1 - hit) * 2), k === 0 ? WHITE : WD[4]);
+      }
   }
 
   // verdicts pop in one by one, then fade before the loop restarts
