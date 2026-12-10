@@ -24,6 +24,13 @@ A local dashboard for running several Claude Code sessions side by side. It read
 
 <br clear="left">
 
+<img src="assets/codejudge.gif" width="112" align="left" alt="A pytest scanline sweeps three pages of code, a gavel strikes, and they get a check, a red cross on the failing line, and a check.">
+
+**[codejudge](https://github.com/kilianvega-dev/codejudge)**<br>
+Gives the same task to several AI models and runs one pytest suite against every answer, each in its own process with a timeout. The report shows who failed, on which input, with a trace you can reproduce. On my three tasks, ChatGPT and Gemini both broke on `"1h30m"`, the first example in the prompt. Python, pytest.
+
+<br clear="left">
+
 <img src="assets/voltio.gif" width="112" align="left" alt="Gadgets drop into a cart until the free-shipping bar fills and lightning strikes.">
 
 **[voltio-demo](https://github.com/kilianvega-dev/voltio-demo)** ([live](https://kilianvega-dev.github.io/voltio-demo/))<br>
@@ -56,13 +63,6 @@ Print-ready PDF catalogs where each product photo opens a WhatsApp chat about th
 
 **[plinko-binary-tree](https://github.com/kilianvega-dev/plinko-binary-tree)**<br>
 A desktop Plinko game built on a complete binary tree. The ball goes left or right 50/50 at each node, and the game animates pre-, in-, post- and level-order traversals. C++17 and Qt 6, MVC with polymorphic nodes.
-
-<br clear="left">
-
-<img src="assets/peaje.gif" width="112" align="left" alt="A car breaks an ESP32 sensor beam and the toll barrier lifts.">
-
-**[peaje-esp32](https://github.com/kilianvega-dev/peaje-esp32)** (in progress)<br>
-A toll booth model for my Digital Machines course: ESP32, an HC-SR04 distance sensor and a servo for the gate, with a FastAPI backend in Docker.
 
 <br clear="left">
 
